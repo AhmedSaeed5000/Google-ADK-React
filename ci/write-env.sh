@@ -2,9 +2,9 @@
 # CI only: writes this repo's env files from the job's secrets (never logged). Called by the
 # generated .github/workflows/daily.yml; this file is the repo-specific part of that workflow.
 set -eu
-# The doc's key: `export GOOGLE_API_KEY=...` (quickstart); every ADK agent reads it through google-genai.
-[ -n "${GOOGLE_API_KEY:-}" ] || echo "::warning::secret GOOGLE_API_KEY is not set; the ADK agents will fail"
-printf 'GOOGLE_API_KEY=%s\n' "${GOOGLE_API_KEY:-}" > backend/.env
+# CHANGED: no Google key in CI, so every ADK agent runs on OpenAI gpt-6-luna via LiteLlm (doc: `export GOOGLE_API_KEY=...`).
+[ -n "${OPENAI_API_KEY:-}" ] || echo "::warning::secret OPENAI_API_KEY is not set; the ADK agents will fail"
+printf 'OPENAI_API_KEY=%s\n' "${OPENAI_API_KEY:-}" > backend/.env
 # Quickstart runtime (Intelligence): the doc's `npx copilotkit@latest project select` writes it to .env.
 printf 'CPK_INTELLIGENCE_API_KEY=%s\n' "${CPK_INTELLIGENCE_API_KEY:-}" > frontend/.env
 : > frontend/.env.local

@@ -38,6 +38,7 @@ from google.adk.models.google_llm import Gemini
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 from ag_ui_adk import AGUIToolset
+from google.adk.models.lite_llm import LiteLlm  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm
 
 from agents._header_forwarding import install_httpx_hook
 
@@ -141,7 +142,7 @@ def get_model(model: str = DEFAULT_MODEL) -> Union[str, Gemini]:
         # outbound calls to the aimock proxy.
         install_httpx_hook(gemini)
         return gemini
-    return model
+    return LiteLlm(model="openai/gpt-6-luna")  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm (doc uses the model string, default gemini-3.1-flash-lite)
 
 
 def get_a2ui_model(model: str = DEFAULT_MODEL) -> Gemini:
@@ -160,7 +161,7 @@ def get_a2ui_model(model: str = DEFAULT_MODEL) -> Gemini:
     if isinstance(resolved, Gemini):
         return resolved
     # No proxy: build a plain Gemini against the default endpoint.
-    return Gemini(model=model)
+    return LiteLlm(model="openai/gpt-6-luna")  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm (doc uses Gemini(model=model))
 
 
 def build_simple_chat_agent(

@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/google-adk (React pages), found by following each page verbatim in this harness.
 
-Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `google-adk` 2.15.1, `ag-ui-adk` 0.14.0, `google-genai` 2.34.0, FastAPI 0.165.0 · Node 26.7.0, npm 11, Python 3.13 (doc: 3.12+) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `google-adk` 2.15.1, `ag-ui-adk` 0.14.0, `google-genai` 2.34.0, `litellm` 1.111.1 (agents on OpenAI `gpt-6-luna` via LiteLlm), FastAPI 0.165.0 · Node 26.7.0, npm 11, Python 3.13 (doc: 3.12+) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers
 
@@ -89,4 +89,5 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilot
 - **#56** Governed Action Approval UI: no page, provider or ADK agent; the only agent (`send_email` with `interrupt`) is LangGraph Python (harness: the frontend-tools `AGUIToolset()` agent).
 - **#57** WebMCP: `searchOrders` is never defined; the chat path needs an ADK agent with `AGUIToolset()`, which the page never mentions.
 - **#58** Readables: `agent.py` builds `adk_agent` but never creates the FastAPI app or the endpoint (the quickstart pattern is used).
+- **#16** Runs on OpenAI via LiteLlm (no Gemini key); results may differ from Gemini.
 - **#59** Sub-agents: imports `agents.shared_chat` (`get_model(model)`, `stop_on_terminal_text`), never shown.

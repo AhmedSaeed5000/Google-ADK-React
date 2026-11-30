@@ -15,6 +15,6 @@ start-all.sh    starts every server on the harness ports (never 3000 / 8000)
 
 ## Run
 
-1. `backend/.env`: `GOOGLE_API_KEY=...`; `frontend/.env`: `CPK_INTELLIGENCE_API_KEY=...`; `frontend/.env.local`: `OPENAI_TRANSCRIPTION_API_KEY=...` (Voice page only). See `.env.example`.
+1. `backend/.env`: `OPENAI_API_KEY=...` (the ADK agents run on OpenAI via LiteLlm; the doc uses Gemini with `GOOGLE_API_KEY`); `frontend/.env`: `CPK_INTELLIGENCE_API_KEY=...`; `frontend/.env.local`: `OPENAI_TRANSCRIPTION_API_KEY=...` (Voice page only). See `.env.example`.
 2. `cd backend && uv sync`, `cd frontend && npm install`, then `bash start-all.sh`.
 3. Open http://localhost:3190 (quickstart) or http://localhost:3190/<route>.

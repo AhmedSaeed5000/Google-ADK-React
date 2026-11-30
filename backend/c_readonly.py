@@ -4,6 +4,7 @@ from google.adk.agents import LlmAgent
 from google.adk.agents.readonly_context import ReadonlyContext
 from google.adk.agents.callback_context import CallbackContext
 from google.adk.models.llm_response import LlmResponse
+from google.adk.models.lite_llm import LiteLlm  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm
 
 
 def stop_on_terminal_text(
@@ -40,7 +41,7 @@ def instructions(ctx: ReadonlyContext) -> str:
 
 agent = LlmAgent(
     name="assistant",
-    model="gemini-3.1-flash-lite",
+    model=LiteLlm(model="openai/gpt-6-luna"),  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm (doc uses gemini-3.1-flash-lite)
     instruction=instructions,
     tools=[AGUIToolset()],
     after_model_callback=stop_on_terminal_text,

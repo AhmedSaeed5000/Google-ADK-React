@@ -5,6 +5,7 @@ import json
 from ag_ui_adk import ADKAgent, CONTEXT_STATE_KEY, add_adk_fastapi_endpoint
 from google.adk.agents import LlmAgent
 from google.adk.agents.readonly_context import ReadonlyContext
+from google.adk.models.lite_llm import LiteLlm  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm
 
 BASE_INSTRUCTION = """You are a helpful assistant that can help emailing colleagues.
 
@@ -38,7 +39,7 @@ def build_instruction(ctx: ReadonlyContext) -> str:
 
 colleagues_agent = LlmAgent(
     name="colleagues_agent",
-    model="gemini-3.1-flash-lite",  # CHANGED: cheapest Gemini for cost while building (doc uses gemini-3.8-flash)
+    model=LiteLlm(model="openai/gpt-6-luna"),  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm (doc uses gemini-3.8-flash)
     instruction=build_instruction,
 )
 

@@ -28,6 +28,7 @@ from google import genai
 from google.adk.agents import LlmAgent
 from google.adk.tools import ToolContext
 from google.genai import types
+import litellm  # CHANGED: no Google key; sub-agent calls run on OpenAI gpt-6-luna via LiteLLM
 
 from agents.shared_chat import get_model, stop_on_terminal_text
 
@@ -77,10 +78,13 @@ def _invoke_sub_agent(system_prompt: str, task: str) -> str:
     the delegation log without crashing the supervisor.
     """
     try:
-        response = _client().models.generate_content(
-            model=_SUB_MODEL,
-            contents=[types.Content(role="user", parts=[types.Part(text=task)])],
-            config=types.GenerateContentConfig(system_instruction=system_prompt),
+        # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLLM (doc uses genai.Client().models.generate_content with gemini-3.1-flash-lite)
+        _r = litellm.completion(  # CHANGED: see above
+            model="openai/gpt-6-luna",
+            messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": task}],
+        )
+        response = types.GenerateContentResponse(  # CHANGED: same response shape for the code below
+            candidates=[types.Candidate(content=types.Content(role="model", parts=[types.Part(text=_r.choices[0].message.content or "")]))]
         )
     except Exception as exc:
         # `logger.exception` keeps the full traceback + str(exc) server-side.
@@ -255,7 +259,7 @@ _SUPERVISOR_INSTRUCTION = (
 
 subagents_root_agent = LlmAgent(
     name="SubagentsSupervisor",
-    model=get_model(_SUB_MODEL),
+    model=get_model(_SUB_MODEL),  # CHANGED: no Google key; runs on OpenAI gpt-6-luna via LiteLlm (doc uses gemini-3.1-flash-lite, via get_model in agents/shared_chat.py)
     instruction=_SUPERVISOR_INSTRUCTION,
     tools=[research_agent, writing_agent, critique_agent],
     after_model_callback=stop_on_terminal_text,

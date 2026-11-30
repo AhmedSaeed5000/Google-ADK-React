@@ -8,4 +8,5 @@ dependencies = [
     "google-adk",
     "uvicorn",
     "fastapi",
+    "litellm",  # CHANGED: no Google key; ADK agents run on OpenAI via LiteLlm
 ]

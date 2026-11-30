@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # CHANGED: starts the Google ADK + React harness on its harness ports (QA-RULES §4: never 3000/8000).
 #   8191 quickstart agent (backend/main.py). The doc runs `uv run main.py`, whose __main__ binds port 8000;
-#        the same app is served with uvicorn on 8191 instead. GOOGLE_API_KEY comes from backend/.env
-#        (doc: `export GOOGLE_API_KEY=...`).
+#        the same app is served with uvicorn on 8191 instead. OPENAI_API_KEY comes from backend/.env (the agents run on OpenAI
+#        via LiteLlm; the doc's `export GOOGLE_API_KEY=...` is not used).
 #   8192-8194 page agents (see the PAGE AGENTS block below)
 #   3190 Next.js frontend; Copilot Runtime at /api/copilotkit (doc's app/api/copilotkit/[[...slug]]/route.ts)
 cd "$(dirname "$0")"
