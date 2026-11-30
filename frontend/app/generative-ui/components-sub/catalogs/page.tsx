@@ -1,0 +1,15 @@
+"use client";
+// CHANGED: the page gives only a TanStack AI built-in agent (an OpenAI model), no Google ADK agent; the chat runs on
+// the ADK quickstart agent my_agent (backend/main.py), the agent a reader of these docs has.
+// ADDED page. Provider line is the doc's ("Then give it to the provider"), plus a CopilotChat.
+import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
+import "@copilotkit/react-core/v2/styles.css";
+import { shopUI } from "./catalog";
+
+export default function Page() {
+  return (
+    <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: shopUI }}>
+      <div style={{ height: "100vh" }}><CopilotChat agentId="my_agent" /></div>
+    </CopilotKitProvider>
+  );
+}

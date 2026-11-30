@@ -1,0 +1,1026 @@
+{
+ "framework": "Google ADK",
+ "ui": "react",
+ "repo": "copilotkit-google-adk-react",
+ "docBase": "https://docs.copilotkit.ai/google-adk/",
+ "versions": {
+  "@copilotkit/react-core": "1.90.0",
+  "@copilotkit/react-ui": "1.90.0",
+  "@copilotkit/runtime": "1.90.0",
+  "@ag-ui/client": "1.0.5",
+  "next": "16.4.5",
+  "react": "19.3.0",
+  "google-adk": "2.15.1",
+  "ag-ui-adk": "0.14.0"
+ },
+ "testedContext": {
+  "os": "Microsoft Windows 11 Pro",
+  "packageManager": "npm 11 (Node 26.7.0)"
+ },
+ "pages": [
+  {
+   "id": "quickstart",
+   "label": "JS (React)",
+   "kind": "quickstart",
+   "group": null,
+   "child": false,
+   "docPath": "quickstart",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    1
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-01-Quickstart",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-chat",
+   "label": "CopilotChat",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/chat",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    2
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-02-PrebuiltChat",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-sidebar",
+   "label": "CopilotSidebar",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/sidebar",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    3
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-03-PrebuiltSidebar",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-popup",
+   "label": "CopilotPopup",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/popup",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-04-PrebuiltPopup",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "chat-controls",
+   "label": "Open, close, and feedback",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/chat-controls",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    4
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-05-ChatControls",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "programmatic-control",
+   "label": "Programmatic Control",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": false,
+   "docPath": "programmatic-control",
+   "reachable": "in-content",
+   "linkedFrom": "custom-look-and-feel/headless-ui, shared-state",
+   "status": "✅",
+   "findings": [
+    12
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-06-ProgrammaticControl",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "css",
+   "label": "CSS Customization",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/css",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-07-CSS",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "label": "Slots (Subcomponents)",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/slots",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-08-Slots",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "markdown",
+   "label": "Markdown Rendering",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/markdown",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-09-Markdown",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "headless-ui",
+   "label": "Headless UI",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    5
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-10-HeadlessUI",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "reasoning-messages",
+   "label": "Reasoning Messages",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/reasoning-messages",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    7
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-11-ReasoningMessages",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "multimodal",
+   "label": "Multimodal Attachments",
+   "kind": "guide",
+   "group": "Chat",
+   "child": false,
+   "docPath": "multimodal-attachments",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-13-Multimodal",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "label": "Voice",
+   "kind": "guide",
+   "group": "Chat",
+   "child": false,
+   "docPath": "voice",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    9
+   ],
+   "probed": false,
+   "notes": [
+    "Note: needs an OpenAI transcription key (OPENAI_TRANSCRIPTION_API_KEY) besides the Gemini key."
+   ],
+   "links": [
+    {
+     "clip": "ADK-react-14-Voice",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "reasoning",
+   "label": "Reasoning",
+   "kind": "guide",
+   "group": "Chat",
+   "child": false,
+   "docPath": "generative-ui/reasoning",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    8
+   ],
+   "probed": false,
+   "notes": [
+    "Note: no agent given; Gemini needs include_thoughts on to emit reasoning."
+   ],
+   "links": [
+    {
+     "clip": "ADK-react-12-Reasoning",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-copilot-threads-drawer",
+   "label": "Threads Drawer",
+   "kind": "guide",
+   "group": "Threads",
+   "child": false,
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [
+    "Note: needs CopilotKit Intelligence (CPK_INTELLIGENCE_API_KEY)."
+   ],
+   "links": [
+    {
+     "clip": "ADK-react-15-ThreadsDrawer",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "headless-threads",
+   "label": "Headless Threads",
+   "kind": "guide",
+   "group": "Threads",
+   "child": false,
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    10
+   ],
+   "probed": false,
+   "notes": [
+    "Note: server.ts registers the agent as default, the quickstart provider uses my_agent."
+   ],
+   "links": [
+    {
+     "clip": "ADK-react-16-HeadlessThreads",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "frontend-tools",
+   "label": "Frontend-tools",
+   "kind": "guide",
+   "group": "Basics",
+   "child": false,
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    14
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-17-FrontendTools",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "tool-based",
+   "label": "Components as Tools",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": false,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-37-ComponentsAsTools",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "tool-rendering",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": false,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    29
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-18-ToolRendering",
+     "loom": null
+    },
+    {
+     "clip": "ADK-react-19-ToolRenderingDefault",
+     "loom": null
+    },
+    {
+     "clip": "ADK-react-20-ToolRenderingCustom",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "state-rendering",
+   "label": "State Rendering",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": false,
+   "docPath": "generative-ui/state-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    53
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-38-StateRendering",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "generative-ui/components",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    20
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: only a TanStack AI/OpenAI agent, no ADK backend; plain text reply, nothing renders."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    21
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: no ADK backend; the agent can't see the products and no surface renders."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    22
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: no ADK backend; the tool call is made but no catalog component renders."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    23
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: no ADK backend; render_ui is called but nothing renders."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-state-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    24
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: no ADK backend; component rendering inconsistent, cart never fills."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/theming",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    25
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: no ADK backend; no themed component renders."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/transports",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    26
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: markdown transport works, tool transport renders nothing; no ADK backend."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    28
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-36-ComponentsMarkdownMode",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "components-from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    27
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: render fails: operation must contain exactly one of createSurface, updateComponents, ..."
+   ],
+   "links": []
+  },
+  {
+   "id": "a2ui",
+   "label": "A2UI",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "generative-ui/a2ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    30
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-26-A2UI",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "a2ui-dynamic",
+   "label": "Dynamic Schema A2UI",
+   "kind": "guide",
+   "group": "A2UI",
+   "child": true,
+   "docPath": "generative-ui/a2ui/dynamic-schema",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    30
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-27-A2UIDynamicSchema",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "a2ui-fixed",
+   "label": "Fixed Schema A2UI",
+   "kind": "guide",
+   "group": "A2UI",
+   "child": true,
+   "docPath": "generative-ui/a2ui/fixed-schema",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    31
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-28-A2UIFixedSchema",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "a2ui-styling",
+   "label": "A2UI Styling",
+   "kind": "guide",
+   "group": "A2UI",
+   "child": false,
+   "docPath": "generative-ui/a2ui/styling",
+   "reachable": "in-content",
+   "linkedFrom": "generative-ui/a2ui",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-29-A2UIStyling",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "a2ui-advanced",
+   "label": "A2UI Advanced",
+   "kind": "guide",
+   "group": "A2UI",
+   "child": false,
+   "docPath": "generative-ui/a2ui/advanced",
+   "reachable": "in-content",
+   "linkedFrom": "generative-ui/a2ui/fixed-schema",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-30-A2UIAdvanced",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "json-render",
+   "label": "JSON Render",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "generative-ui/json-render",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    32
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-23-JsonRender",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "hashbrown",
+   "label": "Hashbrown",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "generative-ui/hashbrown",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    32
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-24-Hashbrown",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "mcp-apps",
+   "label": "MCP Apps",
+   "kind": "guide",
+   "group": "Open-ended",
+   "child": false,
+   "docPath": "generative-ui/mcp-apps",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    33
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-22-McpApps",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "open-generative-ui",
+   "label": "Open Generative UI",
+   "kind": "guide",
+   "group": "Open-ended",
+   "child": false,
+   "docPath": "generative-ui/open-generative-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-25-OpenGenerativeUI",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": false,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    50
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: only the LlmAgent call is shown; set_notes, _inject_preferences, _INSTRUCTION never defined."
+   ],
+   "links": []
+  },
+  {
+   "id": "rendering-in-app",
+   "label": "Render agent state in your app",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": false,
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    51
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-42-RenderAgentState",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "state-streaming",
+   "label": "State Streaming",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": false,
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    52
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-43-StateStreaming",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "agent-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": false,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    54
+   ],
+   "probed": false,
+   "notes": [
+    "Issue: page.tsx imports ./demo-layout and ./suggestions, never shown: Module not found."
+   ],
+   "links": []
+  },
+  {
+   "id": "human-in-the-loop",
+   "label": "HITL Overview",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": false,
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    55
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-45-HumanInTheLoop",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "use-interrupt",
+   "label": "Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": false,
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "probed": false,
+   "notes": [
+    "Note: the page says ADK has no interrupts; use useHumanInTheLoop instead."
+   ],
+   "links": []
+  },
+  {
+   "id": "governed-actions",
+   "label": "Governed Action Approval UI",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": false,
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    56
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-46-GovernedActions",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "webmcp",
+   "label": "WebMCP",
+   "kind": "guide",
+   "group": "Interactivity",
+   "child": false,
+   "docPath": "webmcp",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    57
+   ],
+   "probed": false,
+   "notes": [
+    "Note: needs Chrome's document.modelContext (WebMCP) support."
+   ],
+   "links": [
+    {
+     "clip": "ADK-react-47-WebMCP",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "agent-app-context",
+   "label": "Readables",
+   "kind": "guide",
+   "group": "Agent Development Kit (ADK)",
+   "child": false,
+   "docPath": "agent-app-context",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    58
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-48-Readables",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "subagents",
+   "label": "Sub-agents",
+   "kind": "guide",
+   "group": "Agent capabilities",
+   "child": false,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    59
+   ],
+   "probed": false,
+   "notes": [],
+   "links": [
+    {
+     "clip": "ADK-react-49-SubAgents",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "threads-import",
+   "label": "Add to Existing Threads",
+   "kind": "guide",
+   "group": "AG-UI Streams",
+   "child": true,
+   "docPath": "threads-import",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [],
+   "excluded": "Intelligence: the page adds CopilotKit Intelligence AG-UI streams to ADK sessions (history import); out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "inspector",
+   "label": "Inspector",
+   "kind": "guide",
+   "group": "Debugging",
+   "child": false,
+   "docPath": "inspector",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "probed": false,
+   "notes": [],
+   "links": [],
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  }
+ ]
+}

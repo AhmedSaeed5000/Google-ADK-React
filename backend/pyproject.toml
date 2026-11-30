@@ -1,0 +1,11 @@
+[project]
+name = "my-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Doc (quickstart): uv add ag-ui-adk google-adk uvicorn fastapi
+dependencies = [
+    "ag-ui-adk",
+    "google-adk",
+    "uvicorn",
+    "fastapi",
+]
