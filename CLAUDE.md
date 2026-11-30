@@ -24,11 +24,11 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
   - **8192**: page agents group A: chat, look and feel, threads, frontend tools
   - **8193**: page agents group B: generative UI
   - **8194**: page agents group C: shared state, HITL, WebMCP, sub-agents
-- Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- Keys: `GOOGLE_API_KEY`, `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Guide pages' agent names are registered in `frontend/harness/agents-{a,b,c}.ts` (no doc step registers them).
-- Env files: `backend/.env` (`OPENAI_API_KEY`), `frontend/.env.local` (`AGENT_URL`).
+- Env files: `backend/.env` (`GOOGLE_API_KEY`), `frontend/.env` (`CPK_INTELLIGENCE_API_KEY`), `frontend/.env.local` (`MCP_SERVER_URL`, `OPENAI_TRANSCRIPTION_API_KEY`).
 - `npm run dev` never type-checks: TS errors are build-only findings.
-- The doc's port 8000 is overridden with `--port` and its own `AGENT_URL`.
+- The doc hardcodes port 8000 (runtime `HttpAgent` and `uv run main.py`); both are changed to 8191 (`CHANGED:`).
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.
 
