@@ -37,29 +37,10 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilot
 **#25** No ADK backend.
 - **Result:** no themed component renders.
 
-### [Transports](https://docs.copilotkit.ai/google-adk/generative-ui/components/transports)
-
-**#26** (⚠️) The page gives no ADK backend.
-- **Result:** the markdown transport works (the table renders), but the tool transport renders no component.
-
 ### [Adopt from A2UI](https://docs.copilotkit.ai/google-adk/generative-ui/components/from-a2ui)
 
 **#27** No ADK backend, and the migrated surface fails to render.
 - **Error:** `operation must contain exactly one of createSurface, updateComponents, updateDataModel, deleteSurface, callRendererFunction`
-
-### [Shared State](https://docs.copilotkit.ai/google-adk/shared-state)
-
-**#50** (⚠️) The agent file is incomplete.
-- **Doc:** only `shared_state_read_write_agent = LlmAgent(name="SharedStateReadWriteAgent", model=get_model(), instruction=_INSTRUCTION, tools=[set_notes, AGUIToolset()], before_model_callback=_inject_preferences, after_model_callback=stop_on_terminal_text)`, then "See `src/agents/shared_state_read_write_agent.py` for the bidirectional pattern" (not a link).
-- **Result:** as published, a NameError on `set_notes` / `_inject_preferences` / `_INSTRUCTION` / `get_model`.
-- **Confirmed by harness:** with the showcase file's helpers added (`ADDED:`), preferences and notes sync.
-
-### [Agent Read-Only Context](https://docs.copilotkit.ai/google-adk/shared-state/agent-readonly)
-
-**#54** (⚠️) Two imported files are never shown.
-- **Doc:** `import { ACTIVITIES, DemoLayout } from "./demo-layout"; import { useReadonlyStateAgentContextSuggestions } from "./suggestions";` Neither file is on the page or in its Code tab (agent, `page.tsx`, `route.ts` only).
-- **Error:** `Module not found: Can't resolve './demo-layout'`
-- **Confirmed by harness:** both files added; the agent is the page's own instruction-provider agent, verbatim.
 
 ## Minor notes
 
@@ -76,15 +57,18 @@ Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilot
 - **#12** Programmatic Control: the agent (`hitl_in_chat_agent.py`) imports `agents.shared_chat` and asks for `generate_task_steps`, a tool the page never registers; no agent server is shown.
 - **#14** Frontend Tools: `./background` and `./suggestions` are never shown, and the snippet stops after the tool (no chat rendered).
 - **#15** The Code-tab `shared_chat.py` (imported by most agents) imports the unpublished `agents._header_forwarding`.
+- **#26** Transports (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): the page gives no ADK backend; the markdown transport works (the table renders), the tool transport renders no component.
 - **#28** Markdown mode: the only agent given is the TanStack AI/OpenAI one; it works on the ADK quickstart agent.
 - **#29** Tool Call Rendering: the prose shows only `get_weather`; the full tools and agent are in the Code tab; `./suggestions` is never shown.
 - **#30** A2UI / Dynamic Schema: `page.tsx` imports `A2UIFormat` from the showcase path `../../../../_shared/ts/a2ui-format` (Code tab only); `./chat`, `_components/badge` and `_components/button` are never shown.
 - **#31** Fixed Schema A2UI: `agents.a2ui_format` (`inference_format`, `validate_format`), the Express template files and the `npm run export:a2ui-catalogs` script are never shown (the harness runs the Direct JSON path); `./chat`, `../_components/*` and `agents.shared_chat` are never shown; airports, airline and price may stay empty.
 - **#32** JSON Render / Hashbrown: the Code-tab routes call `${AGENT_URL}/byoc_json_render` and `/declarative-hashbrown` on an agent server / `registry.py` that is never shown.
 - **#33** MCP Apps: the runtime snippet's default URL `https://mcp.excalidraw.com` answers POST with a 308 redirect to `/mcp`; a later snippet on the page uses `https://mcp.excalidraw.com/mcp`.
+- **#50** Shared State (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): the agent file is a fragment (`set_notes`, `_inject_preferences`, `_INSTRUCTION`, `get_model` never defined: NameError as published); with the showcase file's helpers added (`ADDED:`), preferences and notes sync.
 - **#51** Render agent state in your app: `Canvas.tsx` uses `useEffect` with no `"use client"`; adding an item needs an agent tool the page never defines.
 - **#52** State Streaming: the agent imports `agents.shared_chat`; the linked showcase `shared_chat.py` imports the unpublished `agents._header_forwarding`.
 - **#53** State Rendering: the agent is the same fragment as Shared State (#50), and `DemoLayout` is used but never shown.
+- **#54** Agent Read-Only Context (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): `page.tsx` imports `./demo-layout` and `./suggestions`, never shown (`Module not found: Can't resolve './demo-layout'`); works with both files added.
 - **#55** HITL Overview: the step agent calls `generate_task_steps` while the UI registers `book_call` (works with the Code tab's `hitl_in_chat_book_call_agent.py`); the `page.tsx` step snippet is cut off.
 - **#56** Governed Action Approval UI: no page, provider or ADK agent; the only agent (`send_email` with `interrupt`) is LangGraph Python (harness: the frontend-tools `AGUIToolset()` agent).
 - **#57** WebMCP: `searchOrders` is never defined; the chat path needs an ADK agent with `AGUIToolset()`, which the page never mentions.

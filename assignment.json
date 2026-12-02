@@ -557,13 +557,13 @@
    "child": true,
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
-   "status": "⚠️",
+   "status": "✅",
    "findings": [
     26
    ],
    "probed": false,
    "notes": [
-    "Issue: markdown transport works, tool transport renders nothing; no ADK backend."
+    "Note (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): markdown transport works, tool transport renders nothing; no ADK backend."
    ],
    "links": []
   },
@@ -799,13 +799,13 @@
    "child": false,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "⚠️",
+   "status": "✅",
    "findings": [
     50
    ],
    "probed": false,
    "notes": [
-    "Issue: only the LlmAgent call is shown; set_notes, _inject_preferences, _INSTRUCTION never defined."
+    "Note (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): only the LlmAgent call is shown; set_notes, _inject_preferences, _INSTRUCTION never defined."
    ],
    "links": []
   },
@@ -859,13 +859,13 @@
    "child": false,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "⚠️",
+   "status": "✅",
    "findings": [
     54
    ],
    "probed": false,
    "notes": [
-    "Issue: page.tsx imports ./demo-layout and ./suggestions, never shown: Module not found."
+    "Note (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): page.tsx imports ./demo-layout and ./suggestions, never shown: Module not found."
    ],
    "links": []
   },
