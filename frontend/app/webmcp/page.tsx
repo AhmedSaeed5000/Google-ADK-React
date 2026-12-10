@@ -1,5 +1,5 @@
 "use client";
-// ADDED: mounts the doc's OrderSearch inside a CopilotKit provider ("inside your existing
+// ADDED: mounts the doc's OrderSearch inside a CopilotKit provider ("inside your
 // CopilotKitProvider"), with a toggle to check that unmounting unregisters the WebMCP tool.
 // CHANGED: agent "webmcp", an ADK agent with AGUIToolset() so the frontend tool reaches the model.
 import { useState } from "react";

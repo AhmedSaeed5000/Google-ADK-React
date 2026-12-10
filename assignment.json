@@ -4,14 +4,14 @@
  "repo": "copilotkit-google-adk-react",
  "docBase": "https://docs.copilotkit.ai/google-adk/",
  "versions": {
-  "@copilotkit/react-core": "1.90.0",
-  "@copilotkit/react-ui": "1.90.0",
-  "@copilotkit/runtime": "1.90.0",
+  "@copilotkit/react-core": "1.92.0",
+  "@copilotkit/react-ui": "1.92.0",
+  "@copilotkit/runtime": "1.92.0",
   "@ag-ui/client": "1.0.5",
   "next": "16.4.5",
   "react": "19.3.0",
-  "google-adk": "2.15.1",
-  "ag-ui-adk": "0.14.0"
+  "google-adk": "2.16.0",
+  "ag-ui-adk": "0.15.1"
  },
  "testedContext": {
   "os": "Microsoft Windows 11 Pro",

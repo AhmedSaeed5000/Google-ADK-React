@@ -1,6 +1,6 @@
 {
  "root": "google-adk",
- "savedAt": "2026-11-30",
+ "savedAt": "2026-12-10",
  "pages": {
   "/google-adk/build-with-agents": [],
   "/google-adk/telemetry": [],
@@ -289,6 +289,7 @@
    "/google-adk/frontend-tools",
    "/google-adk/generative-ui/components",
    "/google-adk/headless-threads",
+   "/google-adk/intelligence/learned-skills",
    "/google-adk/intelligence/overview",
    "/google-adk/intelligence/quickstart",
    "/google-adk/learning",

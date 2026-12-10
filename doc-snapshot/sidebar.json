@@ -1,6 +1,6 @@
 {
  "root": "google-adk",
- "savedAt": "2026-11-30",
+ "savedAt": "2026-12-10",
  "pages": [
   {
    "url": "/google-adk/quickstart",
@@ -249,7 +249,7 @@
   },
   {
    "url": "/google-adk/deploy-langsmith",
-   "name": "LangSmith Platform",
+   "name": "LangSmith Deployment",
    "group": "Agent capabilities > Agent Development Kit (ADK)"
   },
   {

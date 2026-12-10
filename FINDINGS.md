@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/google-adk (React pages), found by following each page verbatim in this harness.
 
-Stack: `@copilotkit/react-core` 1.90.0, `@copilotkit/react-ui` 1.90.0, `@copilotkit/runtime` 1.90.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `google-adk` 2.15.1, `ag-ui-adk` 0.14.0, `google-genai` 2.34.0, `litellm` 1.111.1 (agents on OpenAI `gpt-6-luna` via LiteLlm), FastAPI 0.165.0 · Node 26.7.0, npm 11, Python 3.13 (doc: 3.12+) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/react-core` 1.92.0, `@copilotkit/react-ui` 1.92.0, `@copilotkit/runtime` 1.92.0, `@ag-ui/client` 1.0.5 (the doc pins 1.0.2), Next.js 16.4.5, React 19.3.0 · `google-adk` 2.16.0, `ag-ui-adk` 0.15.1, `google-genai` 3.9.0, `litellm` 1.113.1 (agents on OpenAI `gpt-6-luna` via LiteLlm), FastAPI 0.166.0 · Node 26.7.0, npm 11, Python 3.13 (doc: 3.12+) · Microsoft Windows 11 Pro · docs snapshot 2026-12-10. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers
 
