@@ -69,3 +69,7 @@
 - prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)
 - webmcp: HIGH code, structure (+144 / -75)
 - shared-state/agent-readonly: LOW prose (+1 / -1)
+
+## 2026-12-18 (quickstart)
+
+- quickstart: HIGH code, install (+1 / -1)
