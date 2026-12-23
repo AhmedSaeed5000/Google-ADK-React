@@ -52,6 +52,7 @@ def _streaming() -> ADKAgent:
 
 _mount("/shared-state", lambda: _wrap(_attr("c_shared_state", "shared_state_read_write_agent"), "shared_state"))
 _mount("/shared-state-streaming", _streaming)
+_mount("/rendering-in-app", lambda: _wrap(_attr("c_rendering_in_app", "canvas_agent"), "rendering_in_app"))  # ADDED: the page gives no agent
 _mount("/agent-readonly", lambda: _wrap(_attr("c_readonly", "agent"), "readonly"))
 _mount("/human-in-the-loop", lambda: _wrap(_attr("c_hitl", "hitl_in_chat_book_call_agent"), "hitl"))
 _mount("/subagents", lambda: _wrap(_attr("c_subagents", "subagents_root_agent"), "subagents"))

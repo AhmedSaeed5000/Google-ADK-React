@@ -7,6 +7,7 @@ export const harnessAgents: Record<string, HttpAgent> = {
   "readonly-state-agent-context": new HttpAgent({ url: "http://localhost:8194/agent-readonly" }),
   "hitl-in-chat": new HttpAgent({ url: "http://localhost:8194/human-in-the-loop" }),
   subagents: new HttpAgent({ url: "http://localhost:8194/subagents" }),
+  canvas_agent: new HttpAgent({ url: "http://localhost:8194/rendering-in-app" }), // rendering-in-app (the page shows no agent)
   // The next three pages name no agent; the harness pages below give them these ids.
   "agent-app-context": new HttpAgent({ url: "http://localhost:8194/agent-app-context" }),
   "governed-actions": new HttpAgent({ url: "http://localhost:8194/governed-actions" }),

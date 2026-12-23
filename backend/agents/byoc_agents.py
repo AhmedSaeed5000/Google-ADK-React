@@ -43,7 +43,7 @@ from __future__ import annotations
 from google.adk.agents import LlmAgent
 from google.genai import types
 
-from agents.shared_chat import get_model, stop_on_terminal_text
+from agents.shared_chat import DEFAULT_MODEL, get_model, stop_on_terminal_text
 
 
 # ─── System prompt ────────────────────────────────────────────────────────────
@@ -257,3 +257,7 @@ byoc_agent = LlmAgent(
 # registry updates can wire each demo route to its own LlmAgent.
 byoc_hashbrown_agent = byoc_agent
 byoc_json_render_agent = byoc_agent
+
+# HARNESS: runs on the doc's own Gemini model (DEFAULT_MODEL, GOOGLE_API_KEY), not the harness's OpenAI swap
+# in get_model(): gpt-6-luna rejects the page's `temperature=0.2`.
+byoc_agent.model = DEFAULT_MODEL

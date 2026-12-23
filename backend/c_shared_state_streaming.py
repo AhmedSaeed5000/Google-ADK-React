@@ -36,7 +36,7 @@ from ag_ui_adk.config import PredictStateMapping
 from google.adk.agents import LlmAgent
 from google.adk.tools import ToolContext
 
-from agents.shared_chat import get_model, stop_on_terminal_text
+from agents.shared_chat import DEFAULT_MODEL, get_model, stop_on_terminal_text
 
 
 def write_document(tool_context: ToolContext, document: str) -> dict:
@@ -80,3 +80,7 @@ SHARED_STATE_STREAMING_PREDICT_STATE = [
         stream_tool_call=True,
     ),
 ]
+
+# HARNESS: runs on the doc's own Gemini model (DEFAULT_MODEL, GOOGLE_API_KEY), not the harness's OpenAI swap
+# in get_model(): `streaming_function_call_arguments` is a Gemini feature.
+shared_state_streaming_agent.model = DEFAULT_MODEL

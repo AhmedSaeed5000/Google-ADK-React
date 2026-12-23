@@ -13,11 +13,12 @@ export const PAGES_C = [
   },
   {
     id: 'rendering-in-app', name: 'Shared State - Render agent state in your app', videoName: 'RenderAgentState',
-    docPath: 'shared-state/rendering-in-app', route: 'shared-state/rendering-in-app/harness', // ✅: harness copy with agent="my_agent" (minor note)
+    docPath: 'shared-state/rendering-in-app', route: 'shared-state/rendering-in-app/harness', // ✅: harness copy with agent="canvas_agent" (minor note)
     ideFile: 'frontend/components/Canvas.tsx', startLine: 20, endLine: 54,
     extraTabs: [
       { filePath: 'frontend/app/shared-state/rendering-in-app/page.tsx', startLine: 1, endLine: 17 },
       { filePath: 'frontend/app/shared-state/rendering-in-app/harness/page.tsx', startLine: 1, endLine: 16 },
+      { filePath: 'backend/c_rendering_in_app.py', startLine: 1, endLine: 39 }, // ADDED agent: the page gives none
     ],
     prompt: 'Add a task called "Write the launch post".', // the doc's "Try it" (take: runRenderingInAppAction)
   },
@@ -44,7 +45,7 @@ export const PAGES_C = [
     docPath: 'human-in-the-loop', route: 'hitl-in-chat',
     ideFile: 'frontend/app/hitl-in-chat/page.tsx', startLine: 51, endLine: 77,
     extraTabs: [{ filePath: 'backend/c_hitl.py', startLine: 1, endLine: 35 }],
-    prompt: 'Please book an intro call with the sales team to discuss pricing.',
+    prompt: 'Please book an intro call with the sales team to discuss pricing. My name is Alex.',
     demo: {
       render: { selector: '[data-testid="time-picker-card"]', timeoutMs: 90000, required: 'The time picker never showed.' },
       click: { selector: '[data-testid="time-picker-slot"]', missing: 'No time slot to pick.', beatMs: 2500 },
@@ -57,10 +58,10 @@ export const PAGES_C = [
     ideFile: 'frontend/app/human-in-the-loop/governed-actions/governed.tsx', startLine: 20, endLine: 60,
     extraTabs: [{ filePath: 'frontend/app/human-in-the-loop/governed-actions/page.tsx', startLine: 1, endLine: 19 }],
     prompt: 'Send an email to bob@example.com saying the invoice is paid. Ask for approval first with approve_governed_action (verdict require_approval).',
-    // The page's feature is the approval card: wait for it, click "Approve and run", then the follow-up.
+    // The page's feature is the approval card: wait for it, click "Reject" (the doc's own check: the agent replies that it did not send).
     demo: {
       render: { selector: 'button:has-text("Approve and run")', timeoutMs: 90000, required: 'The approval card never showed.' },
-      click: { selector: 'button:has-text("Approve and run")', missing: 'No "Approve and run" button.', beatMs: 2500 },
+      click: { selector: 'button:has-text("Reject")', missing: 'No "Reject" button.', beatMs: 2500 },
     },
     waitAfterPromptMs: 8000,
   },
