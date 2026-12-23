@@ -4,9 +4,9 @@
  "repo": "copilotkit-google-adk-react",
  "docBase": "https://docs.copilotkit.ai/google-adk/",
  "versions": {
-  "@copilotkit/react-core": "1.92.0",
-  "@copilotkit/react-ui": "1.92.0",
-  "@copilotkit/runtime": "1.92.0",
+  "@copilotkit/react-core": "1.93.1",
+  "@copilotkit/react-ui": "1.93.1",
+  "@copilotkit/runtime": "1.93.1",
   "@ag-ui/client": "1.0.5",
   "next": "16.4.5",
   "react": "19.3.0",
@@ -453,9 +453,9 @@
    "findings": [
     20
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: only a TanStack AI/OpenAI agent, no ADK backend; plain text reply, nothing renders."
+    "Issue: no render_ui tool or guide reaches the ADK agent (no AGUIToolset; context not in the prompt); plain text, nothing renders. Works with ?agent=adk (2/2)."
    ],
    "links": []
   },
@@ -471,9 +471,9 @@
    "findings": [
     21
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: no ADK backend; the agent can't see the products and no surface renders."
+    "Issue: same cause as #20; the featured surface never renders. Works with ?agent=adk (2/2)."
    ],
    "links": []
   },
@@ -489,9 +489,9 @@
    "findings": [
     22
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: no ADK backend; the tool call is made but no catalog component renders."
+    "Issue: same cause as #20; no ProductCard renders. Works with ?agent=adk (2/2)."
    ],
    "links": []
   },
@@ -507,9 +507,198 @@
    "findings": [
     23
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: no ADK backend; render_ui is called but nothing renders."
+    "Issue: same cause as #20; no table or chart renders. Works with ?agent=adk (2/2)."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-box",
+   "label": "Box",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/box",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-column",
+   "label": "Column",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/column",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-row",
+   "label": "Row",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/row",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-grid",
+   "label": "Grid",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/grid",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-card",
+   "label": "Card",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/card",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-flow",
+   "label": "Flow",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/flow",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-carousel",
+   "label": "Carousel",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/carousel",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    62
+   ],
+   "probed": true,
+   "notes": [
+    "Issue: the Carousel renders its slides, but Previous/Next stay disabled even when the slides overflow (last slide cut off); no snap-scrolling slides (2/2)."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-spacer",
+   "label": "Spacer",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/spacer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-divider",
+   "label": "Divider",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/divider",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
+   ],
+   "links": []
+  },
+  {
+   "id": "stdcat-tabs",
+   "label": "Tabs",
+   "kind": "guide",
+   "group": "Standard catalog · Layout",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog/tabs",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    60,
+    61
+   ],
+   "probed": true,
+   "notes": [
+    "Built-in agent (/api/copilotkit-builtin). Renders the component 2/2."
    ],
    "links": []
   },
@@ -525,9 +714,9 @@
    "findings": [
     24
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: no ADK backend; component rendering inconsistent, cart never fills."
+    "Issue: same cause as #20; even with ?agent=adk the reply stays empty, no card renders, the cart never fills (3/3; same on the openai-agents-python reference)."
    ],
    "links": []
   },
@@ -543,9 +732,9 @@
    "findings": [
     25
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: no ADK backend; no themed component renders."
+    "Issue: same cause as #20; no themed component renders. Works with ?agent=adk (2/2)."
    ],
    "links": []
   },
@@ -561,9 +750,10 @@
    "findings": [
     26
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Note (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): markdown transport works, tool transport renders nothing; no ADK backend."
+    "Note (team doc ⚠️ Working; filmed as ✅ by user decision 2026-12-02): markdown transport works, tool transport renders nothing; no ADK backend.",
+    "Re-probed 2026-12-14: fails on my_agent (2/2, #20 cause), works with ?agent=adk (2/2). Status left for the owner."
    ],
    "links": []
   },
@@ -579,8 +769,10 @@
    "findings": [
     28
    ],
-   "probed": false,
-   "notes": [],
+   "probed": true,
+   "notes": [
+    "Re-probed 2026-12-14: fails on my_agent (2/2, #20 cause), works with ?agent=adk (2/2). Status left for the owner."
+   ],
    "links": [
     {
      "clip": "ADK-react-36-ComponentsMarkdownMode",
@@ -600,9 +792,9 @@
    "findings": [
     27
    ],
-   "probed": false,
+   "probed": true,
    "notes": [
-    "Issue: render fails: operation must contain exactly one of createSurface, updateComponents, ..."
+    "Issue: same cause as #20; no Airport/Arrow surface renders. Works with ?agent=adk (2/2)."
    ],
    "links": []
   },

@@ -7,6 +7,7 @@ import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { useGenerativeUIState, useGenerativeUIFunction } from "@copilotkit/react-core/v2/generative-ui";
 import { shopUI } from "./catalog";
+import { useComponentsAgent } from "../../../_shared/components-agent"; // ADDED
 
 type Cart = { items: { productId: string; quantity: number }[]; addItem: (id: string, q: number) => void }; // ADDED
 
@@ -24,6 +25,7 @@ function CartActions({ cart }: { cart: Cart }) {
 }
 
 export default function Page() {
+  const agentId = useComponentsAgent(); // ADDED: my_agent, or components-adk with ?agent=adk (_shared/components-agent.ts)
   // ADDED: a tiny cart
   const [items, setItems] = useState<Cart["items"]>([]);
   const cart: Cart = {
@@ -40,7 +42,7 @@ export default function Page() {
       <CartActions cart={cart} />
       <div className="flex h-screen">
         <div className="w-56 border-r p-4 text-sm"><b>Cart</b>{items.map((i) => <div key={i.productId}>{i.productId} x {i.quantity}</div>)}</div>
-        <div className="flex-1"><CopilotChat agentId="my_agent" /></div>
+        <div className="flex-1">{agentId && <CopilotChat agentId={agentId} />}</div>
       </div>
     </CopilotKitProvider>
   );

@@ -6,4 +6,5 @@ export const harnessAgents: Record<string, HttpAgent> = {
   "tool-rendering": new HttpAgent({ url: "http://localhost:8193/tool-rendering" }), // generative-ui/tool-rendering (per-tool)
   "tool-rendering-default-catchall": new HttpAgent({ url: "http://localhost:8193/tool-rendering" }), // same page, default catch-all
   "tool-rendering-custom-catchall": new HttpAgent({ url: "http://localhost:8193/tool-rendering" }), // same page, custom catch-all
+  "components-adk": new HttpAgent({ url: "http://localhost:8193/components" }), // ADDED: generative-ui/components/* with ?agent=adk (backend/b_components.py)
 };

@@ -36,6 +36,7 @@ def _mount(path: str, module: str, attr: str) -> None:  # CHANGED
 # Pages served through the shared /api/copilotkit runtime (frontend/harness/agents-b.ts).
 _mount("/tool-based", "b_tool_based", "agent")
 _mount("/tool-rendering", "agents.tool_rendering_agent", "tool_rendering_agent")
+_mount("/components", "b_components", "agent")  # ADDED: Components and surfaces pages with ?agent=adk (b_components.py)
 
 # Pages with their own Code-tab runtime route: the path each route calls.
 _mount("/declarative_gen_ui", "agents.declarative_gen_ui_agent", "declarative_gen_ui_agent")

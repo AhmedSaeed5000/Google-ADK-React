@@ -1,6 +1,6 @@
 {
  "root": "google-adk",
- "savedAt": "2026-12-10",
+ "savedAt": "2026-12-21",
  "pages": [
   {
    "url": "/google-adk/quickstart",
@@ -266,6 +266,56 @@
    "url": "/google-adk/vs-code-extension",
    "name": "VS Code Extension",
    "group": "Backend > Debugging"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/box",
+   "name": "Box",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/column",
+   "name": "Column",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/row",
+   "name": "Row",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/grid",
+   "name": "Grid",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/card",
+   "name": "Card",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/flow",
+   "name": "Flow",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/carousel",
+   "name": "Carousel",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/spacer",
+   "name": "Spacer",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/divider",
+   "name": "Divider",
+   "group": "Generative UI > Layout"
+  },
+  {
+   "url": "/google-adk/generative-ui/components/standard-catalog/tabs",
+   "name": "Tabs",
+   "group": "Generative UI > Layout"
   }
  ]
 }

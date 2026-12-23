@@ -8,6 +8,7 @@ import { z } from "zod";
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { createGenerativeUI, standardUI } from "@copilotkit/react-core/v2/generative-ui";
+import { useComponentsAgent } from "../../../_shared/components-agent"; // ADDED
 
 function Airport({ code, city }: { code: string; city: string }) { // ADDED
   return <div className="inline-block border rounded p-2 text-center"><b>{code}</b><div className="text-xs">{city}</div></div>;
@@ -30,9 +31,10 @@ export const appUI = createGenerativeUI({
 });
 
 export default function Page() {
+  const agentId = useComponentsAgent(); // ADDED: my_agent, or components-adk with ?agent=adk (_shared/components-agent.ts)
   return (
     <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: appUI }}>
-      <div style={{ height: "100vh" }}><CopilotChat agentId="my_agent" /></div>
+      <div style={{ height: "100vh" }}>{agentId && <CopilotChat agentId={agentId} />}</div>
     </CopilotKitProvider>
   );
 }

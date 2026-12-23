@@ -8,6 +8,7 @@ import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { GenerativeUISurface } from "@copilotkit/react-core/v2/generative-ui";
 import { shopUI } from "../catalogs/catalog";
+import { useComponentsAgent } from "../../../_shared/components-agent"; // ADDED
 
 type Product = { name: string; price: number }; // ADDED
 function ProductRow({ products }: { products: Product[] }) { // ADDED
@@ -27,6 +28,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
 }
 
 export default function Page() {
+  const agentId = useComponentsAgent(); // ADDED: my_agent, or components-adk with ?agent=adk (_shared/components-agent.ts)
   return (
     <CopilotKitProvider
       runtimeUrl="/api/copilotkit"
@@ -42,7 +44,7 @@ export default function Page() {
         <div className="flex-1 p-6"><h2 className="font-semibold mb-3">Featured Products</h2>
           <FeaturedProducts products={[{ name: "Classic Tee", price: 20 }, { name: "Canvas Tote", price: 15 }]} />
         </div>
-        <div className="w-[420px] border-l"><CopilotChat agentId="my_agent" /></div>
+        <div className="w-[420px] border-l">{agentId && <CopilotChat agentId={agentId} />}</div>
       </div>
     </CopilotKitProvider>
   );

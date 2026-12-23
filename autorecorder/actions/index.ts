@@ -48,6 +48,16 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'components-from-a2ui': runKeyboardSendAction,
   'components-markdown-mode': runKeyboardSendAction,
   'components-transports': runKeyboardSendAction,
+  'stdcat-box': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-column': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-row': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-grid': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-card': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-flow': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-carousel': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-spacer': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-divider': runKeyboardSendAction, // ADDED: Standard catalog > Layout
+  'stdcat-tabs': runKeyboardSendAction, // ADDED: Standard catalog > Layout
   'open-generative-ui': runOpenGenUiAction,
   'programmatic-control': runAgentTriggerAction,
   'state-streaming': runDocumentStreamAction,

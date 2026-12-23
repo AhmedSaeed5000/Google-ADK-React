@@ -72,4 +72,9 @@
 
 ## 2026-12-18 (quickstart)
 
+## 2026-12-21
+
+- standard-catalog Layout pages (10: box, column, row, grid, card, flow, carousel, spacer, divider, tabs): live, but the docs site has no `.md` export for them, so they have no snapshot.
+- sidebar: added /google-adk/generative-ui/components/standard-catalog/box, /google-adk/generative-ui/components/standard-catalog/column, /google-adk/generative-ui/components/standard-catalog/row, /google-adk/generative-ui/components/standard-catalog/grid, /google-adk/generative-ui/components/standard-catalog/card, /google-adk/generative-ui/components/standard-catalog/flow, /google-adk/generative-ui/components/standard-catalog/carousel, /google-adk/generative-ui/components/standard-catalog/spacer, /google-adk/generative-ui/components/standard-catalog/divider, /google-adk/generative-ui/components/standard-catalog/tabs; removed none
+
 - quickstart: HIGH code, install (+1 / -1)
