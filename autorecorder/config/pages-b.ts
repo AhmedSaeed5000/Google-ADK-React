@@ -146,7 +146,8 @@ export const PAGES_B = [
   {
     id: 'components-markdown-mode', name: 'Generative UI - Components: Markdown mode', videoName: 'ComponentsMarkdownMode',
     docPath: 'generative-ui/components/markdown-mode', route: 'generative-ui/components-sub/markdown-mode',
-    ideFile: 'frontend/app/generative-ui/components-sub/markdown-mode/page.tsx', startLine: 1, endLine: 14,
+    ideFile: 'frontend/app/generative-ui/components-sub/markdown-mode/page.tsx', startLine: 1, endLine: 16,
+    extraTabs: [{ filePath: 'backend/b_components.py', startLine: 27, endLine: 59 }],
     prompt: "Show me a card with a seats slider and a price label.",
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },

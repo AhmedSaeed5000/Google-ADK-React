@@ -1,17 +1,16 @@
 "use client";
-// CHANGED: the page gives only a TanStack AI built-in agent (an OpenAI model), no Google ADK agent; the chat runs on
-// the ADK quickstart agent my_agent (backend/main.py), the agent a reader of these docs has.
+// CHANGED: the page gives no Google ADK agent, only "put the run's context entries into its system prompt". The chat
+// runs on components-adk (backend/b_components.py), which does that the way the Agent App Context page shows.
 // Doc: transports "Markdown transport" / markdown-mode "Turn it on" provider, verbatim.
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { standardUI } from "@copilotkit/react-core/v2/generative-ui";
-import { useComponentsAgent } from "../../../_shared/components-agent"; // ADDED
 
 export default function Page() {
-  const agentId = useComponentsAgent(); // ADDED: my_agent, or components-adk with ?agent=adk (_shared/components-agent.ts)
+  const agentId = "components-adk"; // ADDED: the quickstart agent my_agent never sees the markdown guide
   return (
     <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: standardUI, transport: "markdown" }}>
-      <div style={{ height: "100vh" }}>{agentId && <CopilotChat agentId={agentId} />}</div>
+      <div style={{ height: "100vh" }}><CopilotChat agentId={agentId} /></div>
     </CopilotKitProvider>
   );
 }

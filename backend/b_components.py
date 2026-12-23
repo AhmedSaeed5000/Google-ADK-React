@@ -12,7 +12,7 @@
 #   - AGUIToolset() + stop_on_terminal_text: google-adk/generative-ui/tool-based (b_tool_based.py).
 #   - render_context / build_instruction (InstructionProvider): google-adk/agent-app-context, step 2.
 # Served on 8193 at /components (group_b.py); runtime name `components-adk` (frontend/harness/agents-b.ts).
-# The pages use it only with `?agent=adk`; by default they stay on the quickstart agent `my_agent`.
+# Markdown mode always uses it; the other pages only with `?agent=adk` (default: the quickstart agent `my_agent`).
 import json
 
 from ag_ui_adk import AGUIToolset, CONTEXT_STATE_KEY
