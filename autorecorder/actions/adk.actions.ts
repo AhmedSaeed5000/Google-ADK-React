@@ -295,7 +295,10 @@ const keyboardSend: PageActionHandler = async (page, config, _root, ctx) => {
   // The reply text can finish before the surface paints: give the surface up to 30 s, as a person
   // would wait, before checking it.
   if (RENDERS_SURFACE(config.id)) {
-    for (let i = 0; i < 30 && (await newSurfacesShown(page, surfacesBefore)).shown === 0; i++) await sleep(1000);
+    for (let i = 0; i < 90 && (await newSurfacesShown(page, surfacesBefore)).shown === 0; i++) await sleep(1000);
+    // A Components page whose surface never showed is not a working take (2026-12-21: Transports and
+    // Markdown mode passed with text only).
+    if ((await newSurfacesShown(page, surfacesBefore)).shown === 0) ctx.fail('No generative-UI surface with visible content rendered.');
   }
   if (RENDERS_SURFACE(config.id)) void checkpoint('genui', 'generative-UI surface rendered with visible content', async () => {
     const s = await newSurfacesShown(page, surfacesBefore);
@@ -350,6 +353,11 @@ type Step =
   | { waitText: string; timeoutMs?: number }
   | { waitGone: string; timeoutMs?: number }
   | { press: string; holdMs?: number }
+  // Click by CSS selector (controls with no text, e.g. the thumbs-up icon). `hover` is glided to
+  // first so hover-only controls show; the last match is clicked (the newest message's control).
+  | { clickSel: string; hover?: string; holdMs?: number; optional?: boolean }
+  // Wait for a CSS selector to be visible (text waits also match the user's own message bubble).
+  | { waitSel: string; label: string; timeoutMs?: number }
   | { attach: string; holdMs?: number }
   | { holdMs: number };
 
@@ -373,6 +381,26 @@ function scripted(steps: Step[]): PageActionHandler {
         if (!seen) continue;
         await glideClick(page, el);
         await sleep(s.holdMs ?? 1500);
+      } else if ('clickSel' in s) {
+        if (s.hover) {
+          const h = page.locator(s.hover).last();
+          if (await h.isVisible().catch(() => false)) await glideTo(page, h, 800);
+        }
+        const el = page.locator(s.clickSel).last();
+        const seen = await el.waitFor({ state: 'visible', timeout: s.optional ? 6000 : 30000 }).then(() => true).catch(() => false);
+        if (!seen) {
+          if (!s.optional) ctx.fail(`Expected to click ${s.clickSel}; it never showed.`);
+          continue;
+        }
+        await glideClick(page, el);
+        await sleep(s.holdMs ?? 1500);
+      } else if ('waitSel' in s) {
+        const el = page.locator(s.waitSel).first();
+        const ok = await el.waitFor({ state: 'visible', timeout: s.timeoutMs ?? 120000 }).then(() => true).catch(() => false);
+        void checkpoint('ui', s.label, () => (ok ? probeText(el) : Promise.resolve(null)));
+        if (!ok) ctx.fail(`${s.label}: it never appeared.`);
+        else await glideTo(page, el, 2500);
+        await sleep(2000);
       } else if ('select' in s) {
         const el = page.locator('select').nth(s.select);
         await glideTo(page, el, 600);
@@ -419,6 +447,19 @@ function scripted(steps: Step[]): PageActionHandler {
   };
 }
 export const SCRIPTED: Record<string, PageActionHandler> = {
+  // The page's three features, one per doc section: message feedback (thumbs up lands in the
+  // page's feedback log), the controlled open state, and opening / closing the chat from code.
+  'chat-controls': scripted([
+    { prompt: 'Say hi in five words.' },
+    { clickSel: '[data-testid="copilot-thumbs-up-button"]', hover: SELECTORS.assistantMessage, holdMs: 1500 },
+    { waitSel: '#feedback-log:has-text("feedback")', label: 'thumbs-up recorded in the feedback log', timeoutMs: 15000 },
+    { goto: '/prebuilt-components/chat-controls/open-state', holdMs: 4000 },
+    { click: 'Ask the assistant', holdMs: 2500 },
+    { prompt: 'Say hi from the sidebar!' },
+    { goto: '/prebuilt-components/chat-controls/programmatic', holdMs: 4000 },
+    { click: 'Open chat', holdMs: 3000, optional: true },
+    { click: 'Close chat', holdMs: 2500, optional: true },
+  ]),
   // The doc's attach path (+ button, pick a file), not the showcase's "Try with sample image"
   // button (that click attaches nothing).
   multimodal: scripted([
@@ -635,8 +676,15 @@ const openGenUiTake: PageActionHandler = async (page, config, _root, ctx) => {
   void checkpoint('run', 'agent run finished', async () => done);
   void checkpoint('surface', 'visualiser iframe rendered', async () => (hasFrame ? 'iframe visible' : null));
   void checkpoint('reply', 'agent reply rendered', lastReply(page));
+  // A frame with only its border is not a generated UI: something must paint inside it (up to 30 s).
+  const inner = hasFrame
+    ? await page.frameLocator('iframe >> nth=-1').locator('svg, canvas, img, button, h1, h2, h3, p, li').first()
+        .waitFor({ state: 'visible', timeout: 30000 }).then(() => true).catch(() => false)
+    : false;
+  void checkpoint('frame', 'generated UI painted inside the iframe', async () => (inner ? 'content visible' : null));
   if (!done) ctx.fail('The agent run never finished (5 min).');
   else if (!hasFrame) ctx.fail('The run finished but no generated UI (iframe) is on screen.');
+  else if (!inner) ctx.fail('The generated UI frame stayed empty (border only).');
   await sleep(5000);
 };
 export const runOpenGenUiAction: PageActionHandler = openGenUiTake;
@@ -673,7 +721,9 @@ const renderingInAppTake: PageActionHandler = async (page, config, root, ctx) =>
  */
 export const runRenderingInAppAction: PageActionHandler = scripted([
   { waitText: 'Project launch', timeoutMs: 30000 },
-  { prompt: 'Hi! What can you see?' },
+  // The doc's "Try it": a new item must appear on the canvas from agent state.
+  { prompt: 'Add a task called "Write the launch post".' },
+  { waitSel: 'main.canvas li:has-text("Write the launch post")', label: 'new task on the canvas from agent state', timeoutMs: 60000 },
 ]);
 // ---------------------------------------------------------------------------------------------
 // Threads pages (they need a valid Intelligence key, QA-RULES §9a).
@@ -746,13 +796,22 @@ const headlessThreadsTake: PageActionHandler = async (page, config, root, ctx) =
 export const runHeadlessThreadsAction: PageActionHandler = headlessThreadsTake;
 /** Shared state streaming (Python): the agent writes into the Document pane, not the chat. Wait for the pane text. */
 export const runDocumentStreamAction: PageActionHandler = async (page, config, _root, ctx) => {
-  const pane = page.locator('main').first();
+  // The Document pane only (measuring all of <main> counted the chat's own text as "filled").
+  const pane = page.locator('[data-testid="document-content"], [data-testid="document-view"]').first();
   await pane.waitFor({ state: 'visible', timeout: 60000 });
   const before = ((await pane.innerText().catch(() => '')) || '').length;
   await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
   mark('action');
   let last = before, stable = 0;
   for (let i = 0; i < 90 && stable < 4; i++) {
+    // A run-error banner ends the take as a failure (2026-12-21: "agent run failed" on screen, take passed).
+    if (await errorBanner(page).isVisible().catch(() => false)) {
+      mark('error');
+      await showErrorBanner(page);
+      void checkpoint('error', 'run error details visible', bannerText(page));
+      ctx.fail('The run failed with an error banner (see the details shown in the clip).');
+      return;
+    }
     await sleep(1000);
     const n = ((await pane.innerText().catch(() => '')) || '').length;
     stable = n > before + 60 && n === last ? stable + 1 : 0;

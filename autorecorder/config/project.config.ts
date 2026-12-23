@@ -101,7 +101,10 @@ export const PROJECT: ProjectConfig = {
   demoSuffix: '',
 
   // First request compiles the route and Gemini replies take a while.
-  timeouts: { demoNavMs: 90_000, replyStartMs: 90_000, replyStreamMs: 90_000 },
+  // runQuietMs: the Intelligence runtime's run POST closes in under a second and the reply arrives
+  // later over the thread subscription, so the 8 s default called a slow reply "nothing rendered"
+  // and cut the clip (quickstart on 2026-12-10, 12-18 and 12-21).
+  timeouts: { demoNavMs: 90_000, replyStartMs: 90_000, replyStreamMs: 90_000, runQuietMs: 45_000 },
 
   // The Copilot Runtime lives inside the Next app; there is no third server.
   runtimeWarmPath: '/api/copilotkit',

@@ -14,7 +14,13 @@ import { PAGES_B } from './pages-b';
 import { PAGES_C } from './pages-c';
 
 /** Registered but not recorded, with the reason printed on every run. */
-export const SKIP_RECORDING: Record<string, string> = {};
+export const SKIP_RECORDING: Record<string, string> = {
+  'programmatic-control': 'owner 2026-12-22: not required (in-content page, not in the sidebar)',
+  'tool-rendering-default': 'owner 2026-12-22: not required (extra clip of the Tool Rendering page)',
+  'tool-rendering-custom': 'owner 2026-12-22: not required (extra clip of the Tool Rendering page)',
+  'a2ui-styling': 'owner 2026-12-22: not required (in-content page, not in the sidebar)',
+  'a2ui-advanced': 'owner 2026-12-22: not required (in-content page, not in the sidebar)',
+};
 
 export const PAGES = definePages([
   {

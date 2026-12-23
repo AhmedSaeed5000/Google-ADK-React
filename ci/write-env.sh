@@ -5,6 +5,9 @@ set -eu
 # CHANGED: no Google key in CI, so every ADK agent runs on OpenAI gpt-6-luna via LiteLlm (doc: `export GOOGLE_API_KEY=...`).
 [ -n "${OPENAI_API_KEY:-}" ] || echo "::warning::secret OPENAI_API_KEY is not set; the ADK agents will fail"
 printf 'OPENAI_API_KEY=%s\n' "${OPENAI_API_KEY:-}" > backend/.env
+# The Reasoning agent (a_reasoning.py) runs on the doc's Gemini model: it needs GOOGLE_API_KEY.
+[ -n "${GOOGLE_API_KEY:-}" ] || echo "::warning::secret GOOGLE_API_KEY is not set; the Reasoning pages will fail"
+printf 'GOOGLE_API_KEY=%s\n' "${GOOGLE_API_KEY:-}" >> backend/.env
 # Quickstart runtime (Intelligence): the doc's `npx copilotkit@latest project select` writes it to .env.
 printf 'CPK_INTELLIGENCE_API_KEY=%s\n' "${CPK_INTELLIGENCE_API_KEY:-}" > frontend/.env
 : > frontend/.env.local
